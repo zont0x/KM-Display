@@ -18,9 +18,9 @@
 
 ## 界面截图
 
-### 预览窗口
+### 显示器页
 
-![预览窗口](docs/screenshots/preview.png)
+![显示器页](docs/screenshots/displays.png)
 
 ### 自定义配置页
 
@@ -30,9 +30,9 @@
 
 ![设置页](docs/screenshots/settings.png)
 
-### 显示器页
+### 预览窗口
 
-![显示器页](docs/screenshots/displays.png)
+![预览窗口](docs/screenshots/preview.png)
 
 ## 功能说明
 
