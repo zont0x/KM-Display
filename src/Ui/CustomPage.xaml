@@ -1,0 +1,44 @@
+<UserControl
+    x:Class="KmVdd.Ui.CustomPage"
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+    xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+    mc:Ignorable="d"
+    d:DesignWidth="620" d:DesignHeight="420">
+
+  <ScrollViewer VerticalScrollBarVisibility="Auto" Padding="4">
+    <StackPanel>
+
+      <Border Style="{StaticResource Card}" Margin="0,0,0,12">
+        <StackPanel>
+          <TextBlock x:Name="xSlotsTitle" FontSize="14" FontWeight="SemiBold" Foreground="{DynamicResource TextPrimary}" Margin="0,0,0,10"/>
+          <StackPanel x:Name="xSlots"/>
+        </StackPanel>
+      </Border>
+
+      <Border Style="{StaticResource Card}" Margin="0,0,0,12">
+        <Grid>
+          <Grid.ColumnDefinitions>
+            <ColumnDefinition Width="*"/>
+            <ColumnDefinition Width="*"/>
+          </Grid.ColumnDefinitions>
+          <StackPanel Grid.Column="0" Orientation="Horizontal" VerticalAlignment="Center">
+            <TextBlock x:Name="xGpuLabel" VerticalAlignment="Center" Foreground="{DynamicResource TextPrimary}" Margin="0,0,10,0"/>
+            <ComboBox x:Name="xGpu" Width="140" HorizontalAlignment="Left"/>
+          </StackPanel>
+          <StackPanel Grid.Column="1" Orientation="Horizontal" VerticalAlignment="Center">
+            <TextBlock x:Name="xFpsLabel" VerticalAlignment="Center" Foreground="{DynamicResource TextPrimary}" Margin="0,0,10,0"/>
+            <TextBox x:Name="xFps" Width="80" TextAlignment="Center"/>
+          </StackPanel>
+        </Grid>
+      </Border>
+
+      <StackPanel Orientation="Horizontal" HorizontalAlignment="Right">
+        <Button x:Name="xRestore" Style="{StaticResource SecondaryButton}" Margin="0,0,8,0"/>
+        <Button x:Name="xApply" Style="{StaticResource PrimaryButton}" Content="应用"/>
+      </StackPanel>
+
+    </StackPanel>
+  </ScrollViewer>
+</UserControl>

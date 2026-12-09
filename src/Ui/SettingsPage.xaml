@@ -1,0 +1,73 @@
+<UserControl
+    x:Class="KmVdd.Ui.SettingsPage"
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+    xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+    mc:Ignorable="d"
+    d:DesignWidth="620" d:DesignHeight="420">
+
+  <ScrollViewer VerticalScrollBarVisibility="Auto" Padding="4">
+    <StackPanel>
+
+      <Border Style="{StaticResource Card}" Margin="0,0,0,12">
+        <StackPanel>
+          <CheckBox x:Name="xStartup" Content="开机启动"/>
+          <CheckBox x:Name="xRestore" Content="恢复上次关闭的显示器"/>
+          <CheckBox x:Name="xFallback" Content="无屏时启用虚拟显示器"/>
+          <CheckBox x:Name="xKeepOn" Content="保持屏幕开启"/>
+          <CheckBox x:Name="xSkipCheck" Content="跳过驱动状态检查"/>
+        </StackPanel>
+      </Border>
+
+      <Border Style="{StaticResource Card}" Margin="0,0,0,12">
+        <Grid>
+          <Grid.ColumnDefinitions>
+            <ColumnDefinition Width="*"/>
+            <ColumnDefinition Width="*"/>
+          </Grid.ColumnDefinitions>
+          <StackPanel Grid.Column="0" Orientation="Horizontal" VerticalAlignment="Center">
+            <TextBlock x:Name="xLangLabel" VerticalAlignment="Center" Margin="0,0,10,0" Foreground="{DynamicResource TextPrimary}"/>
+            <ComboBox x:Name="xLang" Width="140" HorizontalAlignment="Left"/>
+          </StackPanel>
+          <StackPanel Grid.Column="1" Orientation="Horizontal" VerticalAlignment="Center">
+            <TextBlock x:Name="xThemeLabel" VerticalAlignment="Center" Margin="0,0,10,0" Foreground="{DynamicResource TextPrimary}"/>
+            <ComboBox x:Name="xTheme" Width="140" HorizontalAlignment="Left"/>
+          </StackPanel>
+        </Grid>
+      </Border>
+
+      <Border Style="{StaticResource Card}" Margin="0,0,0,12">
+        <StackPanel>
+          <Grid>
+            <Grid.ColumnDefinitions>
+              <ColumnDefinition Width="*"/>
+              <ColumnDefinition Width="*"/>
+              <ColumnDefinition Width="Auto"/>
+            </Grid.ColumnDefinitions>
+            <StackPanel Grid.Column="0" Orientation="Horizontal" VerticalAlignment="Center">
+              <TextBlock x:Name="xStatusLabel" Margin="0,0,10,0" Foreground="{DynamicResource TextSecondary}"/>
+              <TextBlock x:Name="xStatus" Foreground="{DynamicResource TextPrimary}"/>
+            </StackPanel>
+            <StackPanel Grid.Column="1" Orientation="Horizontal" VerticalAlignment="Center">
+              <TextBlock x:Name="xVersionLabel" Margin="0,0,10,0" Foreground="{DynamicResource TextSecondary}"/>
+              <TextBlock x:Name="xVersion" Foreground="{DynamicResource TextPrimary}"/>
+            </StackPanel>
+            <Button x:Name="xRefresh" Grid.Column="2" Style="{StaticResource SecondaryButton}" Content="刷新"/>
+          </Grid>
+          <Grid Margin="0,12,0,0">
+            <Grid.ColumnDefinitions>
+              <ColumnDefinition Width="*"/>
+              <ColumnDefinition Width="Auto"/>
+              <ColumnDefinition Width="Auto"/>
+            </Grid.ColumnDefinitions>
+            <TextBlock x:Name="xDriverHint" Grid.Column="0" VerticalAlignment="Center" TextWrapping="Wrap" Foreground="{DynamicResource TextSecondary}"/>
+            <Button x:Name="xInstallDriver" Grid.Column="1" Style="{StaticResource SecondaryButton}" Margin="0,0,8,0"/>
+            <Button x:Name="xUninstallDriver" Grid.Column="2" Style="{StaticResource SecondaryButton}"/>
+          </Grid>
+        </StackPanel>
+      </Border>
+
+    </StackPanel>
+  </ScrollViewer>
+</UserControl>
