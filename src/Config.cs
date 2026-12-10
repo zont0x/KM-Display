@@ -117,7 +117,8 @@ namespace KmVdd
                 {
                     if (value)
                     {
-                        var exePath = Assembly.GetExecutingAssembly().Location;
+                        var exePath = Environment.ProcessPath;
+                        if (string.IsNullOrEmpty(exePath)) exePath = Assembly.GetExecutingAssembly().Location;
                         key.SetValue(Program.AppName, $"\"{exePath}\" -silent", RegistryValueKind.String);
                     }
                     else

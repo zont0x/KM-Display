@@ -323,14 +323,12 @@ namespace KmVdd
             Native.SetStretchBltMode(dc, /*HALFTONE*/ 4);
             Native.SetBrushOrgEx(dc, 0, 0, IntPtr.Zero);
 
-            // SRCCOPY | CAPTUREBLT — CAPTUREBLT pulls in layered / DWM-composited
-            // windows (Discord, Teams, some game overlays) that plain SRCCOPY skips.
             Native.StretchBlt(
                 dc,
                 vp.X, vp.Y, vp.Width, vp.Height,
                 dcSrc,
                 screen.X, screen.Y, screen.Width, screen.Height,
-                Native.SRCCOPY | Native.CAPTUREBLT
+                Native.SRCCOPY
             );
         }
 
@@ -441,7 +439,6 @@ namespace KmVdd
         {
             public const int ENUM_CURRENT_SETTINGS = -1;
             public const uint SRCCOPY    = 0x00CC0020;
-            public const uint CAPTUREBLT = 0x40000000;
 
             public const uint MOUSEEVENTF_LEFTDOWN = 0x02;
             public const uint MOUSEEVENTF_LEFTUP = 0x04;
