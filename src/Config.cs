@@ -111,20 +111,28 @@ namespace KmVdd
                     return key.GetValue(Program.AppName) != null;
                 }
             }
-            set
+            set => SetStartup(value);
+        }
+
+        public static void EnsureStartup()
+        {
+            if (RunOnStartup) SetStartup(true);
+        }
+
+        static void SetStartup(bool value)
+        {
+            using (var key = Registry.CurrentUser.OpenSubKey(REG_STARTUP_PATH, true))
             {
-                using (var key = Registry.CurrentUser.OpenSubKey(REG_STARTUP_PATH, true))
+                if (key == null) return;
+                if (value)
                 {
-                    if (value)
-                    {
-                        var exePath = Environment.ProcessPath;
-                        if (string.IsNullOrEmpty(exePath)) exePath = Assembly.GetExecutingAssembly().Location;
-                        key.SetValue(Program.AppName, $"\"{exePath}\" -silent", RegistryValueKind.String);
-                    }
-                    else
-                    {
-                        key.DeleteValue(Program.AppName, false);
-                    }
+                    var exePath = Environment.ProcessPath;
+                    if (string.IsNullOrEmpty(exePath)) exePath = Assembly.GetExecutingAssembly().Location;
+                    key.SetValue(Program.AppName, $"\"{exePath}\" -silent", RegistryValueKind.String);
+                }
+                else
+                {
+                    key.DeleteValue(Program.AppName, false);
                 }
             }
         }

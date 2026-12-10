@@ -51,6 +51,7 @@ namespace KmVdd
 
             if (SingleInstance())
             {
+                Config.EnsureStartup();
                 App.LoadTranslations();
                 Helper.StayAwake(false);
 
